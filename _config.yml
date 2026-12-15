@@ -83,6 +83,11 @@ footer:
       url: "https://github.com/marencc"
 
 defaults:
+  # /belen/: accesible por enlace directo, fuera del sitemap
+  - scope:
+      path: "belen"
+    values:
+      sitemap: false
   # _posts
   - scope:
       path: ""

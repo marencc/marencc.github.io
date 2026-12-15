@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<title>Belén</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M5 0 6 4 10 5 6 6 5 10 4 6 0 5 4 4Z' fill='%23ffe14d'/></svg>">
+<style>
+  :root {
+    --portal: #5aa9ff;
+    --estrella: #ffe93b;
+    --reyes: #7dffb0;
+    --nino: #ffc247;
+    --mono: "DejaVu Sans Mono", Menlo, Consolas, "Roboto Mono", "Courier New", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #000; color: #b8f5c9; font-family: var(--mono); }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: none; }
+
+  /* Vista estática: es lo que se ve sin JavaScript o con movimiento reducido */
+  main { padding: 2rem 0 3rem; display: grid; gap: 4rem; justify-items: center; }
+  figure { margin: 0; }
+  pre { margin: 0; font-family: var(--mono); font-size: min(3.6vw, 18px); line-height: 1.2; }
+  figcaption { margin-top: 1rem; text-align: center; font-size: .875rem; }
+  .ancho { display: none; }
+  @media (min-width: 760px) {
+    .ancho { display: block; }
+    .estrecho { display: none; }
+  }
+
+  nav { display: flex; justify-content: center; gap: 12px; padding-bottom: 2rem; }
+  .animado nav { position: fixed; left: 0; right: 0; bottom: max(12px, env(safe-area-inset-bottom)); padding: 0; }
+  button { min-height: 44px; padding: 0 16px; font: 14px var(--mono); color: #b8f5c9;
+           background: #000; border: 1px solid #2c6b40; border-radius: 4px; cursor: pointer; }
+  button:hover { border-color: #7dffb0; }
+  button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  [hidden] { display: none; }
+
+  .animado canvas { display: block; }
+  .animado main { display: none; }
+  .animado body { overflow: hidden; }
+</style>
+</head>
+<body>
+<canvas id="lluvia" role="img" aria-label="Lluvia de caracteres verdes que va formando el portal de Belén, la estrella, los tres Reyes Magos y el Niño Jesús en el pesebre, con el texto ¡Feliz Navidad!"></canvas>
+
+<!-- Los dibujos. La animación los lee de aquí: basta con editarlos en este punto. -->
+<main>
+<figure>
+<pre id="portal-ancho" class="ancho" style="color:var(--portal)" aria-hidden="true">
+                           *
+                          /|\
+                         / | \
+                        '  |  '
+                   _.-~-._ | _.-~-._
+               _.-"       '|'       "-._
+           _.-"   ___________________   "-._
+       _.-"      / / / / / / / / / / \      "-._
+   _.-"         / / / / / / / / / / / \         "-._
+ ."            /_______________________\            ".
+               |  |  .---.   .---.  |  |
+               |  |  `-_-'   `-_-'  |  |
+               |  |   ( )     ( )   |  |
+               |  |  / | \   / | \  |  |
+               |  |  | | |   | | |  |  |
+               |  |   \ \ \./ / /   |  |
+ ______________|__|____\_\_V_/_/____|__|______________
+/_____________________________________________________\
+</pre>
+<pre id="portal-estrecho" class="estrecho" style="color:var(--portal)" aria-hidden="true">
+                    *
+                   /|\
+                  / | \
+                 '  |  '
+              _.-'  |  '-._
+          _.-'             '-._
+      _.-'  _________________  '-._
+    .'     / / / / / / / / / \     '.
+  .'      / / / / / / / / / / \      '.
+.'       /_____________________\       '.
+         | |  .---.   .---.  | |
+         | |  `-_-'   `-_-'  | |
+         | |   ( )     ( )   | |
+         | |  / | \   / | \  | |
+         | |  | | |   | | |  | |
+         | |   \ \ \./ / /   | |
+ ________|_|____\_\_V_/_/____|_|________
+/_______________________________________\
+</pre>
+<figcaption>Portal de Belén</figcaption>
+</figure>
+
+<figure>
+<pre id="estrella" style="color:var(--estrella)" aria-hidden="true">
+                |
+               /|\
+              / | \
+         .   /  |  \   .
+          \ /   |   \ /
+      -----*----+----*-----
+          / \   |   / \
+         '   \  |  /   '
+         .'   \ | /
+       .' .'   \|/
+     .' .' .'   |
+   .' .' .'
+ .' .' .'
+' .' .'
+</pre>
+<figcaption>Estrella de Belén</figcaption>
+</figure>
+
+<figure>
+<pre id="reyes" style="color:var(--reyes)" aria-hidden="true">
+    \w/       www       vWv
+    (o)       (o)       (o)
+   /|||\     /:::\     /\|/\
+  / ||| \   / ::: \   / \|/ \
+  | [o] |   | (*) |   | {+} |
+  | ||| |   | ::: |   | /|\ |
+  |_|||_|   /_:::_\   (_/|\_)
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+</pre>
+<figcaption>Los tres Reyes Magos</figcaption>
+</figure>
+
+<figure>
+<pre id="nino" style="color:var(--nino)" aria-hidden="true">
+            .-------.
+           (    *    )
+            `-------'
+             .-----.
+            /       \
+            |  - -  |
+             \  u  /
+           .-'`---'`-.
+    \     /  \  |  /  \     /
+     \   (    \ | /    )   /
+  ====\===\====\X/====/===/====
+       \#################/
+        \###############/
+         X-------------X
+        / \           / \
+       /   \         /   \
+
+         ¡Feliz Navidad!
+</pre>
+<figcaption>El Niño Jesús en el pesebre</figcaption>
+</figure>
+</main>
+
+<nav aria-label="Controles">
+  <button id="pausa" type="button" hidden>Pausar</button>
+  <button id="vista" type="button" hidden>Ver dibujos fijos</button>
+</nav>
+
+<script>
+(() => {
+  // ---------- Ajustes ----------
+  const AJUSTES = {
+    velocidad: 9,    // caída de la lluvia, en filas por segundo
+    densidad: 0.7,   // proporción de columnas con lluvia, de 0 a 1
+    formar: 4,       // segundos que tarda en formarse la figura
+    mantener: 5,     // segundos que se queda quieta
+    soltar: 3,       // segundos que tarda en deshacerse
+    solape: 1.2,     // la siguiente empieza estos segundos antes de acabar la anterior
+    lluviaTenue: 0.4 // brillo de la lluvia mientras se ve la figura, de 0 a 1
+  };
+  const ESCENAS = ["portal", "estrella", "reyes", "nino"]; // orden de la secuencia
+  const VERDE = [40, 220, 90];
+  const LETRAS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789<>{}[]()=+*/#$%&!?;:";
+  // -----------------------------
+
+  const raiz = document.documentElement;
+  const lienzo = document.getElementById("lluvia");
+  const ctx = lienzo.getContext("2d");
+  const bPausa = document.getElementById("pausa");
+  const bVista = document.getElementById("vista");
+  const fuente = getComputedStyle(raiz).getPropertyValue("--mono");
+  const CICLO = AJUSTES.formar + AJUSTES.mantener + AJUSTES.soltar - AJUSTES.solape;
+
+  const limitar = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const mezclar = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+  // Azar repetible: toda la animación depende solo del tiempo, así que pausar o
+  // cambiar el tamaño de la ventana no produce saltos.
+  const azar = (a, b = 0, c = 0) => {
+    let h = Math.imul(a + 1, 374761393) ^ Math.imul(b + 7, 668265263) ^ Math.imul(c + 13, 2147483647);
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    h = Math.imul(h ^ (h >>> 16), 2246822519);
+    return ((h ^ (h >>> 14)) >>> 0) / 4294967296;
+  };
+
+  function leer(id) {
+    const pre = document.getElementById(id);
+    const filas = pre.textContent.replace(/\s+$/, "").split("\n");
+    const margen = Math.min(...filas.filter(f => f.trim()).map(f => f.search(/\S/)));
+    const lineas = filas.map(f => f.slice(margen).trimEnd());
+    const hex = getComputedStyle(pre).color.match(/\d+/g).slice(0, 3).map(Number);
+    return { lineas, ancho: Math.max(...lineas.map(l => l.length)), color: hex };
+  }
+  const DIBUJOS = {};
+  for (const id of ["portal-ancho", "portal-estrecho", "estrella", "reyes", "nino"]) DIBUJOS[id] = leer(id);
+
+  let W, H, cw, ch, cols, filas, escenas;
+
+  function medir() {
+    W = innerWidth; H = innerHeight;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    lienzo.width = Math.round(W * dpr);
+    lienzo.height = Math.round(H * dpr);
+    const util = H - 68; // deja libre la franja de los botones
+    cw = Math.min(W / (DIBUJOS["portal-estrecho"].ancho + 2), util / 22 / 2);
+    ch = cw * 2;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.font = `100px ${fuente}`;
+    ctx.font = `${cw * 100 / ctx.measureText("M").width}px ${fuente}`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    cols = Math.ceil(W / cw);
+    filas = Math.ceil(H / ch);
+    const visibles = Math.floor(W / cw);
+    const filasUtiles = Math.floor(util / ch);
+    escenas = ESCENAS.map(nombre => {
+      const id = nombre !== "portal" ? nombre
+        : visibles >= DIBUJOS["portal-ancho"].ancho + 2 ? "portal-ancho" : "portal-estrecho";
+      const d = DIBUJOS[id];
+      const x0 = Math.floor((visibles - d.ancho) / 2);
+      const y0 = Math.max(0, Math.floor((filasUtiles - d.lineas.length) / 2));
+      const celdas = [];
+      const zona = new Set(); // celdas que se oscurecen para que se lea la figura
+      d.lineas.forEach((linea, r) => {
+        const ini = linea.search(/\S/);
+        if (ini < 0) return;
+        for (let c = ini - 1; c <= linea.length; c++) zona.add((y0 + r) * 1000 + x0 + c);
+        for (let c = ini; c < linea.length; c++)
+          if (linea[c] !== " ") celdas.push({ x: x0 + c, y: y0 + r, letra: linea[c] });
+      });
+      return { celdas, zona, color: d.color, columnas: [...new Set(celdas.map(c => c.x))], fin: y0 + d.lineas.length };
+    });
+  }
+
+  const letra = (c, r, t) =>
+    LETRAS[Math.floor(azar(c, r, Math.floor(t * 1.5 + azar(c, r) * 9)) * LETRAS.length)];
+  const pintar = (l, c, y, rgb, alfa) => {
+    ctx.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alfa.toFixed(2)})`;
+    ctx.fillText(l, (c + 0.5) * cw, (y + 0.5) * ch);
+  };
+
+  // Cuánto "manda" la figura a cierta edad: 0 = solo lluvia, 1 = figura completa
+  const presencia = edad => {
+    const { formar, mantener } = AJUSTES;
+    return Math.min(limitar(edad / formar), limitar(1 - (edad - formar - mantener) / 1.5));
+  };
+
+  function lluvia(t, figuras) {
+    const manda = Math.max(...figuras.map(f => f.p));
+    const brillo = 1 - (1 - AJUSTES.lluviaTenue) * manda;
+    for (let c = 0; c < cols; c++) {
+      for (let k = 0; k < 2; k++) {
+        const v = AJUSTES.velocidad * (0.6 + 0.8 * azar(c, k, 1));
+        const largo = 6 + Math.floor(azar(c, k, 2) * filas * 0.5);
+        const periodo = (filas + largo) * (1.3 + azar(c, k, 3));
+        const avance = v * t + azar(c, k, 4) * periodo;
+        if (azar(c, k, 100 + Math.floor(avance / periodo)) > AJUSTES.densidad) continue;
+        const cabeza = Math.floor(avance % periodo);
+        for (let d = 0; d < largo; d++) {
+          const r = cabeza - d;
+          if (r < 0 || r >= filas) continue;
+          let a = (1 - d / largo) * 0.8 * brillo;
+          for (const f of figuras) if (f.e.zona.has(r * 1000 + c)) a *= 1 - 0.9 * f.p;
+          if (a > 0.03) pintar(letra(c, r, t), c, r, d ? VERDE : [200, 255, 215], a);
+        }
+      }
+    }
+  }
+
+  function figura(e, n, edad, t) {
+    const { formar, mantener, soltar } = AJUSTES;
+    const v = filas / (formar * 0.45);
+    const salida = x => azar(x, n, 5) * formar * 0.5;
+    // Gotas que bajan por las columnas de la figura y van dejando sus caracteres
+    if (edad < formar) for (const x of e.columnas) {
+      const cabeza = Math.floor((edad - salida(x)) * v);
+      for (let d = 0; d < 7; d++) {
+        const r = cabeza - d;
+        if (r >= 0 && r < filas) pintar(letra(x, r, t), x, r, d ? VERDE : [235, 255, 240], (1 - d / 7) * 0.9);
+      }
+    }
+    const suelta = edad - formar - mantener;
+    for (const { x, y, letra: l } of e.celdas) {
+      const fijada = edad - salida(x) - y / v;
+      if (fijada < 0) continue;
+      const cae = suelta - azar(x, y, n) * soltar * 0.35 - (e.fin - y) * 0.015;
+      if (cae <= 0) {
+        pintar(l, x, y, mezclar([255, 255, 255], e.color, limitar(fijada / 0.6)), 1);
+      } else {
+        const k = limitar(cae / (soltar * 0.55));
+        if (k < 1) pintar(l, x, y + 14 * cae * cae, mezclar(e.color, VERDE, limitar(k * 2)), 1 - k);
+      }
+    }
+  }
+
+  function dibujar(t) {
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, W, H);
+    const n = Math.floor(t / CICLO);
+    const figuras = [];
+    for (const i of [n - 1, n]) {
+      const edad = t - i * CICLO;
+      if (i >= 0 && edad < CICLO + AJUSTES.solape)
+        figuras.push({ e: escenas[i % escenas.length], n: i, edad, p: presencia(edad) });
+    }
+    lluvia(t, figuras);
+    for (const f of figuras) figura(f.e, f.n, f.edad, t);
+  }
+
+  let tiempo = 0, previo = 0, pausado = false, animado = false, cuadro = 0;
+
+  function paso(ahora) {
+    tiempo += Math.min((ahora - previo) / 1000, 0.1);
+    previo = ahora;
+    dibujar(tiempo);
+    cuadro = requestAnimationFrame(paso);
+  }
+  function actualizar() {
+    cancelAnimationFrame(cuadro);
+    raiz.classList.toggle("animado", animado);
+    bPausa.hidden = !animado;
+    bVista.hidden = false;
+    bPausa.textContent = pausado ? "Reanudar" : "Pausar";
+    bVista.textContent = animado ? "Ver dibujos fijos" : "Ver animación";
+    if (!animado) return;
+    medir();
+    dibujar(tiempo);
+    if (!pausado) { previo = performance.now(); cuadro = requestAnimationFrame(paso); }
+  }
+
+  bPausa.onclick = () => { pausado = !pausado; actualizar(); };
+  bVista.onclick = () => { animado = !animado; pausado = false; scrollTo(0, 0); actualizar(); };
+  addEventListener("keydown", ev => {
+    if (ev.code === "Space" && animado && ev.target === document.body) { ev.preventDefault(); bPausa.click(); }
+  });
+  addEventListener("resize", () => { if (animado) { medir(); dibujar(tiempo); } });
+
+  const reducido = matchMedia("(prefers-reduced-motion: reduce)");
+  reducido.addEventListener("change", () => { animado = !reducido.matches; actualizar(); });
+  animado = !reducido.matches;
+  actualizar();
+})();
+</script>
+</body>
+</html>

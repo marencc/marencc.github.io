@@ -23,6 +23,9 @@
   main { padding: 2rem 0 3rem; display: grid; gap: 4rem; justify-items: center; }
   figure { margin: 0; }
   pre { margin: 0; font-family: var(--mono); font-size: min(3.6vw, 18px); line-height: 1.2; }
+  pre.grande { font-size: min(3.41vw, 14px); }
+  pre.saludo { margin-top: 1.5rem; text-align: center; }
+  .credito { margin: 0; padding: 0 1.5rem; max-width: 34rem; text-align: center; font-size: .8125rem; line-height: 1.5; }
   pre b { font-weight: inherit; color: var(--nino); } /* halos dorados */
   figcaption { margin-top: 1rem; text-align: center; font-size: .875rem; }
   .ancho { display: none; }
@@ -45,9 +48,9 @@
 </style>
 </head>
 <body>
-<canvas id="lluvia" role="img" aria-label="Lluvia de caracteres verdes que va formando la estrella de Belén, el portal, el Niño Jesús en el pesebre y los tres Reyes Magos, con el texto ¡Feliz Navidad!"></canvas>
+<canvas id="lluvia" role="img" aria-label="Lluvia de caracteres verdes que va formando la estrella de Belén, el portal, el Niño Jesús en el pesebre y los tres Reyes Magos, con el texto ¡Feliz Navidad! Merry Christmas!"></canvas>
 
-<!-- María, José y el Niño del portal se inspiran en un belén ASCII firmado «jgs». -->
+<!-- María, José y el Niño del portal se inspiran en un belén ASCII de Joan G. Stark (jgs). -->
 <!-- Los dibujos. La animación los lee de aquí: basta con editarlos en este punto. -->
 <main>
 <figure>
@@ -138,20 +141,50 @@
 </figure>
 
 <figure>
-<pre id="reyes" style="color:var(--reyes)" aria-hidden="true">
-    \w/       www       vWv
-    (o)       (o)       (o)
-   /|||\     /:::\     /\|/\
-  / ||| \   / ::: \   / \|/ \
-  | [o] |   | (*) |   | {+} |
-  | ||| |   | ::: |   | /|\ |
-  |_|||_|   /_:::_\   (_/|\_)
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-        ¡Feliz Navidad!
+<pre id="reyes" class="grande" style="color:var(--reyes)" aria-hidden="true">
+                  + + + + + +  I I I I I I
+                  H H H H H H  ++++++++++++
+                  HHHHHHHHHHH  ++++++++++++
+       X X X X X   :  BBBBBBB  (  'BBBBBBBB
+        XXXXXXX   / Q' BBBBBBB  ==  'BBBBBB,
+        (   BBB, (.    B )BBBB / U. ,BBBBBB,
+       / V BBBBB  ''''// BBBB (    ,BB )BBB
+      (   ,B )BB  (///// /BB'  'BBBBBBB BB'
+::::::.BBBB',I..     :,,,I      :- BBB' B,
+:::(')'' ,HHH(  )   .VVVVVV.  .BBBBBB' (
+:::(/H, ,HHHH(  .,V.VVVVVVVV  :BBB )WWWW,
+   'HHHHHHH/HH'VVV:::V(  )::      .WWWWWW,
+    ':HHH/HHHH'VVV:V::(   ):------WWWWWWW:
+       ''HHHHHH'VVV:::V( ,WW,--,WWWWWWWWW:
+         'HHHHH.'VVV/VV ,WWWWW,WWWWWW'WWWW
+          HHHHHH:--VVVVV':WWWWWWWWW',:WWWW
+         :HHHHHH:--VVVVVVV':WWWWW',:WWWWW:
+        .HHHHHHH'--VVVVVVVVV':W',:WWWWWWW'
+        :HHHHHHH  ,VVVVVVVVV  'WWWWWWWWWW
+        HHHHHHHH -VVVVVVVVVV-- WWWWWWWWWW,
+       .HHHHHHHH, VVVVVVVVVV,  WWWWWWWWWWW
+       :HHHHHHHHH,VVVVVVVVVV:  WWWWWWWWWWW
+     .:HHHHHHHHHHHVVVVVVVVVVV-,WWWWWWWWWWW
+    '''HHHHHHHHHHHVVVVVVVVVVV,WWWWWWWWWWW:
+          '''HHHH.VVVVVVVVVVVVWWWWWWWWWWW
+                .VVVVVVVVVVVVWWWWWWWWWWWW
+               .VVVVVVVVVVVVVWWWWWWWWWWWW
+                '';VVVVVVVVVVWWWWWWWWWWWW,
+                      ''''''WWWWWWWWWWWWWW
+                           :WWWWWWWWWWWWWW,
+                           WWWWWWWWWWWWWWWW
+                          :WWWWWWWWWWWWWWWW
+                         .WWWWWWWWWWWWWWWWW,
+                                '''::WWWWWWW
+</pre>
+<pre id="saludo" class="saludo" style="color:var(--reyes)">
+¡Feliz Navidad!
+Merry Christmas!
 </pre>
 <figcaption>Los tres Reyes Magos</figcaption>
 </figure>
+
+<p class="credito">María, José y el Niño del portal están inspirados en un dibujo ASCII de Joan G. Stark (jgs).<br>Los Reyes Magos están adaptados de un dibujo ASCII de autoría desconocida.</p>
 </main>
 
 <nav aria-label="Controles">
@@ -165,10 +198,10 @@
   const AJUSTES = {
     velocidad: 9,    // caída de la lluvia, en filas por segundo
     densidad: 0.7,   // proporción de columnas con lluvia, de 0 a 1
-    formar: 4,       // segundos que tarda en formarse la figura
+    formar: 2.2,     // segundos que tarda en formarse la figura
     mantener: 5,     // segundos que se queda quieta
-    soltar: 3,       // segundos que tarda en deshacerse
-    solape: 1.2,     // la siguiente empieza estos segundos antes de acabar la anterior
+    soltar: 1.8,     // segundos que tarda en deshacerse
+    solape: 0.9,     // la siguiente empieza estos segundos antes de acabar la anterior
     lluviaTenue: 0.4 // brillo de la lluvia mientras se ve la figura, de 0 a 1
   };
   const ESCENAS = ["estrella", "portal", "nino", "reyes"]; // orden de la secuencia
@@ -212,9 +245,9 @@
     return { lineas, ancho: Math.max(...lineas.map(l => l.length)), colores: colores.map(f => f.slice(margen)) };
   }
   const DIBUJOS = {};
-  for (const id of ["portal-ancho", "portal-estrecho", "estrella", "reyes", "nino"]) DIBUJOS[id] = leer(id);
+  for (const id of ["portal-ancho", "portal-estrecho", "estrella", "reyes", "nino", "saludo"]) DIBUJOS[id] = leer(id);
 
-  let W, H, cw, ch, cols, filas, escenas;
+  let W, H, cw, ch, cols, filas, escenas, letraPorAncho;
 
   function medir() {
     W = innerWidth; H = innerHeight;
@@ -226,46 +259,68 @@
     ch = cw * 2;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.font = `100px ${fuente}`;
-    ctx.font = `${cw * 100 / ctx.measureText("M").width}px ${fuente}`;
+    letraPorAncho = 100 / ctx.measureText("M").width;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     cols = Math.ceil(W / cw);
     filas = Math.ceil(H / ch);
     const visibles = Math.floor(W / cw);
-    const filasUtiles = Math.floor(util / ch);
     escenas = ESCENAS.map(nombre => {
       const id = nombre !== "portal" ? nombre
         : visibles >= DIBUJOS["portal-ancho"].ancho + 2 ? "portal-ancho" : "portal-estrecho";
       const d = DIBUJOS[id];
-      const x0 = Math.floor((visibles - d.ancho) / 2);
-      const y0 = Math.max(0, Math.floor((filasUtiles - d.lineas.length) / 2));
-      const celdas = [];
-      const zona = new Set(); // celdas que se oscurecen para que se lea la figura
-      d.lineas.forEach((linea, r) => {
-        const ini = linea.search(/\S/);
-        if (ini < 0) return;
-        for (let c = ini - 1; c <= linea.length; c++) zona.add((y0 + r) * 1000 + x0 + c);
-        for (let c = ini; c < linea.length; c++)
-          if (linea[c] !== " ") celdas.push({ x: x0 + c, y: y0 + r, letra: linea[c], color: d.colores[r][c] });
-      });
-      return { celdas, zona, columnas: [...new Set(celdas.map(c => c.x))], fin: y0 + d.lineas.length };
+      const saludo = nombre === "reyes" ? DIBUJOS.saludo : null;
+      const altoSaludo = saludo ? (saludo.lineas.length + 1) * ch : 0;
+      // Los dibujos muy grandes usan letra más pequeña; los demás, la de la lluvia
+      const w = Math.min(cw, W / (d.ancho + 2), (util - altoSaludo) / (d.lineas.length + 2) / 2);
+      const alto = d.lineas.length * w * 2;
+      const libre = Math.max(0, (util - alto - altoSaludo) / 2);
+      const y0 = w < cw ? libre : Math.floor(libre / ch) * ch;
+      const zona = new Set(); // celdas de lluvia que se oscurecen para que se lea la figura
+      const partes = [colocar(d, w, y0, zona)];
+      if (saludo) partes.push(colocar(saludo, cw, y0 + alto + ch, zona));
+      return { partes, zona };
     });
+  }
+
+  function colocar(d, w, y0, zona) {
+    const h = w * 2;
+    const margen = (W - d.ancho * w) / 2;
+    const x0 = w < cw ? margen : Math.floor(margen / cw) * cw;
+    const celdas = [];
+    d.lineas.forEach((linea, r) => {
+      const ini = linea.search(/\S/);
+      if (ini < 0) return;
+      const c1 = Math.floor((x0 + ini * w) / cw + 0.01) - 1;
+      const c2 = Math.ceil((x0 + linea.length * w) / cw - 0.01);
+      const r1 = Math.floor((y0 + r * h) / ch + 0.01);
+      const r2 = Math.ceil((y0 + (r + 1) * h) / ch - 0.01);
+      for (let f = r1; f < r2; f++) for (let c = c1; c <= c2; c++) zona.add(f * 1000 + c);
+      for (let c = ini; c < linea.length; c++)
+        if (linea[c] !== " ") celdas.push({ x: c, y: r, letra: linea[c], color: d.colores[r][c] });
+    });
+    return { celdas, w, h, x0, y0, arriba: y0 / h, filas: Math.ceil(H / h),
+             fin: d.lineas.length, columnas: [...new Set(celdas.map(c => c.x))] };
   }
 
   const letra = (c, r, t) =>
     LETRAS[Math.floor(azar(c, r, Math.floor(t * 1.5 + azar(c, r) * 9)) * LETRAS.length)];
+  // Rejilla en la que se pinta: la de la lluvia o la de un dibujo
+  let rej;
+  const usar = r => { rej = r; ctx.font = `${r.w * letraPorAncho}px ${fuente}`; };
   const pintar = (l, c, y, rgb, alfa) => {
     ctx.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alfa.toFixed(2)})`;
-    ctx.fillText(l, (c + 0.5) * cw, (y + 0.5) * ch);
+    ctx.fillText(l, rej.x0 + (c + 0.5) * rej.w, rej.y0 + (y + 0.5) * rej.h);
   };
 
   // Cuánto "manda" la figura a cierta edad: 0 = solo lluvia, 1 = figura completa
   const presencia = edad => {
-    const { formar, mantener } = AJUSTES;
-    return Math.min(limitar(edad / formar), limitar(1 - (edad - formar - mantener) / 1.5));
+    const { formar, mantener, soltar } = AJUSTES;
+    return Math.min(limitar(edad / formar), limitar(1 - (edad - formar - mantener) / (soltar / 2)));
   };
 
   function lluvia(t, figuras) {
+    usar({ x0: 0, y0: 0, w: cw, h: ch });
     const manda = Math.max(...figuras.map(f => f.p));
     const brillo = 1 - (1 - AJUSTES.lluviaTenue) * manda;
     for (let c = 0; c < cols; c++) {
@@ -289,26 +344,27 @@
 
   function figura(e, n, edad, t) {
     const { formar, mantener, soltar } = AJUSTES;
-    const v = filas / (formar * 0.45);
+    usar(e);
+    const v = e.filas / (formar * 0.45);
     const salida = x => azar(x, n, 5) * formar * 0.5;
     // Gotas que bajan por las columnas de la figura y van dejando sus caracteres
     if (edad < formar) for (const x of e.columnas) {
-      const cabeza = Math.floor((edad - salida(x)) * v);
+      const cabeza = Math.floor((edad - salida(x)) * v - e.arriba);
       for (let d = 0; d < 7; d++) {
         const r = cabeza - d;
-        if (r >= 0 && r < filas) pintar(letra(x, r, t), x, r, d ? VERDE : [235, 255, 240], (1 - d / 7) * 0.9);
+        if (r >= -e.arriba && r < e.filas) pintar(letra(x, r + 99, t), x, r, d ? VERDE : [235, 255, 240], (1 - d / 7) * 0.9);
       }
     }
     const suelta = edad - formar - mantener;
     for (const { x, y, letra: l, color } of e.celdas) {
-      const fijada = edad - salida(x) - y / v;
+      const fijada = edad - salida(x) - (y + e.arriba) / v;
       if (fijada < 0) continue;
-      const cae = suelta - azar(x, y, n) * soltar * 0.35 - (e.fin - y) * 0.015;
+      const cae = suelta - azar(x, y, n) * soltar * 0.35 - (e.fin - y) / e.fin * soltar * 0.1;
       if (cae <= 0) {
         pintar(l, x, y, mezclar([255, 255, 255], color, limitar(fijada / 0.6)), 1);
       } else {
         const k = limitar(cae / (soltar * 0.55));
-        if (k < 1) pintar(l, x, y + 14 * cae * cae, mezclar(color, VERDE, limitar(k * 2)), 1 - k);
+        if (k < 1) pintar(l, x, y + 14 * cae * cae * ch / e.h, mezclar(color, VERDE, limitar(k * 2)), 1 - k);
       }
     }
   }
@@ -324,7 +380,7 @@
         figuras.push({ e: escenas[i % escenas.length], n: i, edad, p: presencia(edad) });
     }
     lluvia(t, figuras);
-    for (const f of figuras) figura(f.e, f.n, f.edad, t);
+    for (const f of figuras) for (const parte of f.e.partes) figura(parte, f.n, f.edad, t);
   }
 
   let tiempo = 0, previo = 0, pausado = false, animado = false, cuadro = 0;

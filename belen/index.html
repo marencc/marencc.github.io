@@ -11,7 +11,7 @@
   :root {
     --portal: #5aa9ff;
     --estrella: #ffe93b;
-    --reyes: #7dffb0;
+    --reyes: #d3dbe6;
     --nino: #ffc247;
     --mono: "DejaVu Sans Mono", Menlo, Consolas, "Roboto Mono", "Courier New", monospace;
   }
@@ -23,6 +23,7 @@
   main { padding: 2rem 0 3rem; display: grid; gap: 4rem; justify-items: center; }
   figure { margin: 0; }
   pre { margin: 0; font-family: var(--mono); font-size: min(3.6vw, 18px); line-height: 1.2; }
+  pre b { font-weight: inherit; color: var(--nino); } /* halos dorados */
   figcaption { margin-top: 1rem; text-align: center; font-size: .875rem; }
   .ancho { display: none; }
   @media (min-width: 760px) {
@@ -44,54 +45,10 @@
 </style>
 </head>
 <body>
-<canvas id="lluvia" role="img" aria-label="Lluvia de caracteres verdes que va formando el portal de Belén, la estrella, los tres Reyes Magos y el Niño Jesús en el pesebre, con el texto ¡Feliz Navidad!"></canvas>
+<canvas id="lluvia" role="img" aria-label="Lluvia de caracteres verdes que va formando la estrella de Belén, el portal, el Niño Jesús en el pesebre y los tres Reyes Magos, con el texto ¡Feliz Navidad!"></canvas>
 
 <!-- Los dibujos. La animación los lee de aquí: basta con editarlos en este punto. -->
 <main>
-<figure>
-<pre id="portal-ancho" class="ancho" style="color:var(--portal)" aria-hidden="true">
-                           *
-                          /|\
-                         / | \
-                        '  |  '
-                   _.-~-._ | _.-~-._
-               _.-"       '|'       "-._
-           _.-"   ___________________   "-._
-       _.-"      / / / / / / / / / / \      "-._
-   _.-"         / / / / / / / / / / / \         "-._
- ."            /_______________________\            ".
-               |  |   .-.     .-.   |  |
-               |  |   '_'     '_'   |  |
-               |  |   ( )     ( )   |  |
-               |  |  / | \   / | \  |  |
-               |  |  | | |   | | |  |  |
-               |  |   \ \ \./ / /   |  |
- ______________|__|____\_\_V_/_/____|__|______________
-/_____________________________________________________\
-</pre>
-<pre id="portal-estrecho" class="estrecho" style="color:var(--portal)" aria-hidden="true">
-                    *
-                   /|\
-                  / | \
-                 '  |  '
-              _.-'  |  '-._
-          _.-'             '-._
-      _.-'  _________________  '-._
-    .'     / / / / / / / / / \     '.
-  .'      / / / / / / / / / / \      '.
-.'       /_____________________\       '.
-         | |   .-.     .-.   | |
-         | |   '_'     '_'   | |
-         | |   ( )     ( )   | |
-         | |  / | \   / | \  | |
-         | |  | | |   | | |  | |
-         | |   \ \ \./ / /   | |
- ________|_|____\_\_V_/_/____|_|________
-/_______________________________________\
-</pre>
-<figcaption>Portal de Belén</figcaption>
-</figure>
-
 <figure>
 <pre id="estrella" style="color:var(--estrella)" aria-hidden="true">
                 |
@@ -113,17 +70,47 @@
 </figure>
 
 <figure>
-<pre id="reyes" style="color:var(--reyes)" aria-hidden="true">
-    \w/       www       vWv
-    (o)       (o)       (o)
-   /|||\     /:::\     /\|/\
-  / ||| \   / ::: \   / \|/ \
-  | [o] |   | (*) |   | {+} |
-  | ||| |   | ::: |   | /|\ |
-  |_|||_|   /_:::_\   (_/|\_)
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<pre id="portal-ancho" class="ancho" style="color:var(--portal)" aria-hidden="true">
+                           *
+                          /|\
+                         / | \
+                        '  |  '
+                   _.-~-._ | _.-~-._
+               _.-"       '|'       "-._
+           _.-"   ___________________   "-._
+       _.-"      / / / / / / / / / / \      "-._
+   _.-"         / / / / / / / / / / / \         "-._
+ ."            /_______________________\            ".
+               |  |   <b>.-.</b>     <b>.-.</b>   |  |
+               |  |   <b>'_'</b>     <b>'_'</b>   |  |
+               |  |   ( )     ( )   |  |
+               |  |  / | \   / | \  |  |
+               |  |  | | |   | | |  |  |
+               |  |   \ \ \./ / /   |  |
+ ______________|__|____\_\_V_/_/____|__|______________
+/_____________________________________________________\
 </pre>
-<figcaption>Los tres Reyes Magos</figcaption>
+<pre id="portal-estrecho" class="estrecho" style="color:var(--portal)" aria-hidden="true">
+                    *
+                   /|\
+                  / | \
+                 '  |  '
+              _.-'  |  '-._
+          _.-'             '-._
+      _.-'  _________________  '-._
+    .'     / / / / / / / / / \     '.
+  .'      / / / / / / / / / / \      '.
+.'       /_____________________\       '.
+         | |   <b>.-.</b>     <b>.-.</b>   | |
+         | |   <b>'_'</b>     <b>'_'</b>   | |
+         | |   ( )     ( )   | |
+         | |  / | \   / | \  | |
+         | |  | | |   | | |  | |
+         | |   \ \ \./ / /   | |
+ ________|_|____\_\_V_/_/____|_|________
+/_______________________________________\
+</pre>
+<figcaption>Portal de Belén</figcaption>
 </figure>
 
 <figure>
@@ -143,10 +130,24 @@
          X-------------X
         / \           / \
        /   \         /   \
-
-         ¡Feliz Navidad!
 </pre>
 <figcaption>El Niño Jesús en el pesebre</figcaption>
+</figure>
+
+<figure>
+<pre id="reyes" style="color:var(--reyes)" aria-hidden="true">
+    \w/       www       vWv
+    (o)       (o)       (o)
+   /|||\     /:::\     /\|/\
+  / ||| \   / ::: \   / \|/ \
+  | [o] |   | (*) |   | {+} |
+  | ||| |   | ::: |   | /|\ |
+  |_|||_|   /_:::_\   (_/|\_)
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+        ¡Feliz Navidad!
+</pre>
+<figcaption>Los tres Reyes Magos</figcaption>
 </figure>
 </main>
 
@@ -167,7 +168,7 @@
     solape: 1.2,     // la siguiente empieza estos segundos antes de acabar la anterior
     lluviaTenue: 0.4 // brillo de la lluvia mientras se ve la figura, de 0 a 1
   };
-  const ESCENAS = ["portal", "estrella", "reyes", "nino"]; // orden de la secuencia
+  const ESCENAS = ["estrella", "portal", "nino", "reyes"]; // orden de la secuencia
   const VERDE = [40, 220, 90];
   const LETRAS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789<>{}[]()=+*/#$%&!?;:";
   // -----------------------------
@@ -196,8 +197,16 @@
     const filas = pre.textContent.replace(/\s+$/, "").split("\n");
     const margen = Math.min(...filas.filter(f => f.trim()).map(f => f.search(/\S/)));
     const lineas = filas.map(f => f.slice(margen).trimEnd());
-    const hex = getComputedStyle(pre).color.match(/\d+/g).slice(0, 3).map(Number);
-    return { lineas, ancho: Math.max(...lineas.map(l => l.length)), color: hex };
+    const rgb = el => getComputedStyle(el).color.match(/\d+/g).slice(0, 3).map(Number);
+    const base = rgb(pre);
+    // Color de cada carácter: el del dibujo o, dentro de <b>, el suyo propio
+    const colores = [[]];
+    for (const nodo of pre.childNodes) {
+      const color = nodo.nodeType === Node.ELEMENT_NODE ? rgb(nodo) : base;
+      for (const l of nodo.textContent.split(""))
+        if (l === "\n") colores.push([]); else colores[colores.length - 1].push(color);
+    }
+    return { lineas, ancho: Math.max(...lineas.map(l => l.length)), colores: colores.map(f => f.slice(margen)) };
   }
   const DIBUJOS = {};
   for (const id of ["portal-ancho", "portal-estrecho", "estrella", "reyes", "nino"]) DIBUJOS[id] = leer(id);
@@ -234,9 +243,9 @@
         if (ini < 0) return;
         for (let c = ini - 1; c <= linea.length; c++) zona.add((y0 + r) * 1000 + x0 + c);
         for (let c = ini; c < linea.length; c++)
-          if (linea[c] !== " ") celdas.push({ x: x0 + c, y: y0 + r, letra: linea[c] });
+          if (linea[c] !== " ") celdas.push({ x: x0 + c, y: y0 + r, letra: linea[c], color: d.colores[r][c] });
       });
-      return { celdas, zona, color: d.color, columnas: [...new Set(celdas.map(c => c.x))], fin: y0 + d.lineas.length };
+      return { celdas, zona, columnas: [...new Set(celdas.map(c => c.x))], fin: y0 + d.lineas.length };
     });
   }
 
@@ -288,15 +297,15 @@
       }
     }
     const suelta = edad - formar - mantener;
-    for (const { x, y, letra: l } of e.celdas) {
+    for (const { x, y, letra: l, color } of e.celdas) {
       const fijada = edad - salida(x) - y / v;
       if (fijada < 0) continue;
       const cae = suelta - azar(x, y, n) * soltar * 0.35 - (e.fin - y) * 0.015;
       if (cae <= 0) {
-        pintar(l, x, y, mezclar([255, 255, 255], e.color, limitar(fijada / 0.6)), 1);
+        pintar(l, x, y, mezclar([255, 255, 255], color, limitar(fijada / 0.6)), 1);
       } else {
         const k = limitar(cae / (soltar * 0.55));
-        if (k < 1) pintar(l, x, y + 14 * cae * cae, mezclar(e.color, VERDE, limitar(k * 2)), 1 - k);
+        if (k < 1) pintar(l, x, y + 14 * cae * cae, mezclar(color, VERDE, limitar(k * 2)), 1 - k);
       }
     }
   }
